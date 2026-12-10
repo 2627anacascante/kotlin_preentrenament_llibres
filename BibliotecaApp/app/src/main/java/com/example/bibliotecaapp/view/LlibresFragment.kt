@@ -1,0 +1,115 @@
+package com.example.preentrenament_kotlin_llibres.view
+
+//import android.app.Fragment
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
+import com.example.bibliotecaapp.R
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.textfield.TextInputEditText
+import kotlin.collections.get
+import com.example.bibliotecaapp.model.LlibresRepository
+
+class LlibresFragment : Fragment() {
+
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var etCerca: TextInputEditText
+    private lateinit var switchDisponibles: MaterialSwitch
+    private lateinit var fabAfegir: ExtendedFloatingActionButton
+    private lateinit var adapter: LlibresAdapter
+
+    private var textCerca = ""
+    private var nomesDisponibles = false
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_llibres, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        recyclerView = view.findViewById(R.id.recyclerView)
+        etCerca = view.findViewById(R.id.etCerca)
+        switchDisponibles = view.findViewById(R.id.switchDisponibles)
+        fabAfegir = view.findViewById(R.id.fabAfegir)
+
+        setupCerca()
+        setupFiltreDisponibles()
+        setupFab()
+
+        // Carregar tots els llibres inicialment
+        actualitzarLlibres()
+
+        setupRecyclerView()
+    }
+
+    private fun setupRecyclerView() {
+        adapter = LlibresAdapter()
+        recyclerView.adapter = adapter
+    }
+
+    private fun setupCerca() {
+        etCerca.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            }
+
+            override fun afterTextChanged(s: Editable?) {
+                textCerca = s.toString()
+                actualitzarLlibres()
+            }
+        })
+    }
+
+    private fun setupFiltreDisponibles() {
+        switchDisponibles.setOnCheckedChangeListener { _, isChecked ->
+            nomesDisponibles = isChecked
+            actualitzarLlibres()
+        }
+    }
+
+    private fun setupFab() {
+        fabAfegir.setOnClickListener {
+            Toast.makeText(requireContext(), "Funcionalitat no disponible", Toast.LENGTH_SHORT).show()
+        }
+
+        // El botó s'encongeix en fer scroll avall i s'estén en fer scroll amunt
+        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+
+                if (dy > 0 && fabAfegir.isExtended) {
+                    fabAfegir.shrink()
+                } else if (dy < 0 && !fabAfegir.isExtended) {
+                    fabAfegir.extend()
+                }
+            }
+        })
+    }
+
+    private fun actualitzarLlibres() {
+        val resultat = ArrayList<Llibre>()
+        for (i in 0 until LlibresRepository.llibres.size) {
+            val llibre = LlibresRepository.llibres[i]
+            if (llibre.titol.contains(textCerca)) {
+                if (nomesDisponibles == false || llibre.disponibilitat is Disponibilitat.Disponible) {
+                    resultat.add(llibre)
+                }
+            }
+        }
+        adapter.setLlibres(resultat)
+    }
+}
