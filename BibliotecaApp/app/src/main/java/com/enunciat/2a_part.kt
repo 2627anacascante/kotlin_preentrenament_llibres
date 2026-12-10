@@ -1,5 +1,6 @@
 
 // DetallLlibreFragment.kt
+/*
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -93,7 +94,7 @@ class DetallLlibreFragment : Fragment() {
         btnReservar.isEnabled = llibre.disponibilitat is Disponibilitat.Disponible
     }
 }
-
+*/
 
 
 // Layout XML: fragment_detall_llibre.xml

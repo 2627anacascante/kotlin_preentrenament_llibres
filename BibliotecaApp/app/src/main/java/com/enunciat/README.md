@@ -100,3 +100,17 @@ Hauràs de modificar la classe adapter en els llocs necessaris perquè rebi un `
 ### 2.2 Modificació del LlibresFragment (1 punt)
 Hauràs de fer que el fragment implementi la interfície i navegui al detall amb `DetallLlibreFragment.newInstance()`.
 Tant el botó "Tornar" com el botó enrere del sistema han de tornar a la llista.
+
+## Part 2 instruccions
+Gestió dels clics a la llista- Interface Llibre On Click Listener.kt
+
+El LlibresAdapter ha de rebre un OnLlibreClickListener pel constructor
+i cridar-lo quan es faci clic en un ítem.
+
+El LlibresFragment ha d'implementar la interfície OnLlibreClickListener.
+Quan es faci clic en un llibre, ha de mostrar el detall:
+
+val fragment = DetallLlibreFragment.newInstance(llibre.id)
+
+i carregar-lo al contenidor de la MainActivity, de manera que en prémer
+el botó "Tornar" o el botó enrere del sistema es torni a la llista.
