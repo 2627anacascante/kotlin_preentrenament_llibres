@@ -9,8 +9,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
-import com.example.bibliotecaapp.R
+//import com.example.bibliotecaapp.R
+import com.example.preentrenament_kotlin_llibres.R
 import com.example.preentrenament_kotlin_llibres.model.Disponibilitat
 //import com.example.preentrenament_kotlin_llibres.R
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
@@ -18,6 +22,7 @@ import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
 import com.example.preentrenament_kotlin_llibres.model.LlibresRepository
 import com.example.preentrenament_kotlin_llibres.model.Llibre
+import com.example.preentrenament_kotlin_llibres.viewmodel.LlibresViewModel
 
 class LlibresFragment : Fragment() {
 
@@ -26,9 +31,11 @@ class LlibresFragment : Fragment() {
     private lateinit var switchDisponibles: MaterialSwitch
     private lateinit var fabAfegir: ExtendedFloatingActionButton
     private lateinit var adapter: LlibresAdapter
-
     private var textCerca = ""
     private var nomesDisponibles = false
+
+    private val viewModel : LlibresViewModel by viewModels()
+
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -51,35 +58,37 @@ class LlibresFragment : Fragment() {
         setupFab()
 
         // Carregar tots els llibres inicialment
-        actualitzarLlibres()
+        viewModel.actualitzarLlibres()
 
         setupRecyclerView()
+        observeViewModel()
     }
 
     private fun setupRecyclerView() {
         adapter = LlibresAdapter()
         recyclerView.adapter = adapter
-    }
+    }//falta pasar la interfaz
 
-    private fun setupCerca() {
+    private fun setupCerca() {//iniciar setup
         etCerca.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int)
+            {}
 
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-            }
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int)
+            {}
 
             override fun afterTextChanged(s: Editable?) {
-                textCerca = s.toString()
-                actualitzarLlibres()
+                viewModel.setTextCerca(s.toString())
             }
         })
     }
 
     private fun setupFiltreDisponibles() {
-        switchDisponibles.setOnCheckedChangeListener { _, isChecked ->
-            nomesDisponibles = isChecked
-            actualitzarLlibres()
+        //switchDisponibles.setOnCheckedChangeListener{ _, isChecked ->
+        switchDisponibles.setOnCheckedChangeListener{ _, esActivat ->
+            //nomesDisponibles = isChecked
+            viewModel.setNomesDisponibles(esActivat)
+            //viewModel.actualitzarLlibres()
         }
     }
 
@@ -102,16 +111,10 @@ class LlibresFragment : Fragment() {
         })
     }
 
-    private fun actualitzarLlibres() {
-        val resultat = ArrayList<Llibre>()
-        for (i in 0 until LlibresRepository.llibres.size) {
-            val llibre = LlibresRepository.llibres[i]
-            if (llibre.titol.contains(textCerca)) {
-                if (nomesDisponibles == false || llibre.disponibilitat is Disponibilitat.Disponible) {
-                    resultat.add(llibre)
-                }
-            }
+    private fun observeViewModel(){
+        viewModel.llibres.observe(viewLifecycleOwner){ it->
+            adapter.setLlibres(it)
         }
-        adapter.setLlibres(resultat)
     }
+
 }

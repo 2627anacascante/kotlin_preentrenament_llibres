@@ -8,7 +8,8 @@ import android.view.ViewGroup
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.example.bibliotecaapp.R
+//import com.example.bibliotecaapp.R
+import com.example.preentrenament_kotlin_llibres.R
 import com.example.preentrenament_kotlin_llibres.model.Disponibilitat
 import com.example.preentrenament_kotlin_llibres.model.Llibre
 import com.example.preentrenament_kotlin_llibres.model.LlibresRepository

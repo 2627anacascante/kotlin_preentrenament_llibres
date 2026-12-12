@@ -38,9 +38,9 @@ Crea un projecte nou de tipus Empty Views Activity a Android Studio.
 Arxiu: 1a_part.kt
 
 
-### 1.1 Creació dels arxius necessaris i correcció de les primeres fallades evidents (1 punt)
+### 1.1 Creació dels arxius necessaris i correcció de les primeres fallades evidents (1 punt)-OK
 
-Separa el codi en arxius, un per a cada classe. Soluciona els primers errors (fins al punt següent).-OK
+Separa el codi en arxius, un per a cada classe. Soluciona els primers errors (fins al punt següent).
 
 A l'adapter hi falta una funció obligatòria: implementa-la.- PENDIENTE: RENDERITZAT Y TODO ONCREATEVIEWHOLDER
 
@@ -53,18 +53,18 @@ El gènere i l'any han de quedar a l'esquerra i les estrelles a la dreta, alinea
 
 En aquest punt, la teva aplicació ja hauria de compilar.
 
-### 1.3 Afegir a la MainActivity una toolbar amb menú d'opcions (1 punt)
+### 1.3 Afegir a la MainActivity una toolbar amb menú d'opcions (1 punt)-ok
 La toolbar ha de mostrar el títol "Biblioteca" i un menú amb dues opcions:
 - "Ordenar", amb icona, visible a la toolbar. No cal que faci res.
 - "Quant a", dins del menú desplegable. En prémer-la, ha de mostrar un Toast amb el text "Biblioteca v1.0".
 
-### 1.4 Iniciar el LlibresFragment (1 punt)
+### 1.4 Iniciar el LlibresFragment (1 punt)-ok
 
 La MainActivity ha de carregar (per codi) el LlibresFragment a l'inici.
 
 Si l'app es tanca en obrir-se o la llista no es mostra, revisa el **Logcat** i l'ordre en què s'inicialitzen les coses al fragment.
 
-### 1.5 Finalitza la programació del holder (2 punts)
+### 1.5 Finalitza la programació del holder (2 punts)-ok
 Acaba les variables necessàries i la funció de renderitzar que falta al holder.
 
 - El text de la vista tvGenereAny ha de tenir el format: `Novel·la · 1962`
@@ -76,7 +76,7 @@ Acaba les variables necessàries i la funció de renderitzar que falta al holder
 - Si el llibre està prestat, la targeta s'ha de veure semitransparent (alpha 0.5). Comprova que, en fer scroll, els altres llibres no es queden semitransparents.
 
 
-### 1.6 Adequació del codi i dels layouts (1 punt)
+### 1.6 Adequació del codi i dels layouts (1 punt)-
 
 (S'avaluarà la solució en general.)
 
@@ -85,7 +85,7 @@ Acaba les variables necessàries i la funció de renderitzar que falta al holder
 - Utilitza el layout més adient en cada cas.
 - Els layouts han d'estar correctament dimensionats. Fes atenció a si falten marges, si els elements se surten del seu parent, etc.
 - Utilitza recursos en lloc de valors escrits directament al codi o als layouts: textos a `strings.xml` i colors a `colors.xml` (també els de l'apartat 1.5).
-- Té en compte l'accessibilitat: descripcions (`contentDescription`) als elements gràfics que ho necessitin, contrast suficient entre text i fons, i mides de text i d'àrees tàctils adequades.
+!! Té en compte l'accessibilitat: descripcions (`contentDescription`) als elements gràfics que ho necessitin, contrast suficient entre text i fons, i mides de text i d'àrees tàctils adequades.
 
 ## 2. Segona part
 
