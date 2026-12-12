@@ -1,4 +1,4 @@
-package com.example.bibliotecaapp
+package com.example.preentrenament_kotlin_llibres
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

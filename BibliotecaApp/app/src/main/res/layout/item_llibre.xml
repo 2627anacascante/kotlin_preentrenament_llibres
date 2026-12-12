@@ -19,22 +19,33 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:text="titol"/>
 
         <TextView
             android:id="@+id/tvAutor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:text="Autor"/>
 
         <LinearLayout
-            android:layout_marginTop="8dp">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+            <!--componentes 1 al lado del otro, hay q indicar 1 weight, sino cada 1 ocupa todo el ancho
+            si no le pones un weight no se veria-->
 
             <TextView
                 android:id="@+id/tvGenereAny"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textSize="14sp" />
+                android:layout_weight="1"
+                android:textSize="14sp"
+                android:text="1994"/>
+
+<!--0dp coge el elemento mas cerca, no el padre q seria materialcardview-->
 
             <RatingBar
                 android:id="@+id/rbValoracio"
@@ -53,7 +64,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:text="disponible"/>
 
     </LinearLayout>
 

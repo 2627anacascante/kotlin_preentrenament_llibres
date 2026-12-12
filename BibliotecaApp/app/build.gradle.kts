@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.bibliotecaapp"
+    namespace = "com.example.preentrenament_kotlin_llibres"
     compileSdk {
         version = release(37)
     }

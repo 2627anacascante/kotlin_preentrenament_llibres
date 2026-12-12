@@ -1,8 +1,10 @@
 package com.example.preentrenament_kotlin_llibres.view
 
-import Llibre
+//import Llibre
 
+import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.preentrenament_kotlin_llibres.model.Llibre
 
 class LlibresAdapter : RecyclerView.Adapter<LlibreViewHolder>() {
 
@@ -11,6 +13,13 @@ class LlibresAdapter : RecyclerView.Adapter<LlibreViewHolder>() {
     fun setLlibres(nousLlibres: List<Llibre>) {
         llibres = ArrayList(nousLlibres)
         notifyDataSetChanged()
+    }
+
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): LlibreViewHolder {
+        TODO("Not yet implemented")
     }
 
     override fun onBindViewHolder(holder: LlibreViewHolder, position: Int) {

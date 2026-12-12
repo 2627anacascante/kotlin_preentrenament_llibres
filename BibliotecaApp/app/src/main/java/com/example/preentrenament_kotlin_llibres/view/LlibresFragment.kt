@@ -11,11 +11,13 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import com.example.bibliotecaapp.R
+import com.example.preentrenament_kotlin_llibres.model.Disponibilitat
+//import com.example.preentrenament_kotlin_llibres.R
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
-import kotlin.collections.get
-import com.example.bibliotecaapp.model.LlibresRepository
+import com.example.preentrenament_kotlin_llibres.model.LlibresRepository
+import com.example.preentrenament_kotlin_llibres.model.Llibre
 
 class LlibresFragment : Fragment() {
 

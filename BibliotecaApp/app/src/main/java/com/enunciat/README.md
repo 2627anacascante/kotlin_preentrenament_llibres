@@ -31,7 +31,7 @@ Grava la pantalla i mostra com es desactiva la IA per a aquest projecte
 
 
 
-## 1. Primera part
+## 1. Primera part-OK
 
 Crea un projecte nou de tipus Empty Views Activity a Android Studio.
 
@@ -40,10 +40,11 @@ Arxiu: 1a_part.kt
 
 ### 1.1 Creació dels arxius necessaris i correcció de les primeres fallades evidents (1 punt)
 
-Separa el codi en arxius, un per a cada classe. Soluciona els primers errors (fins al punt següent).
-A l'adapter hi falta una funció obligatòria: implementa-la.
+Separa el codi en arxius, un per a cada classe. Soluciona els primers errors (fins al punt següent).-OK
 
-### 1.2 Layouts fragment_llibres.xml i item_llibre.xml (2 punts)
+A l'adapter hi falta una funció obligatòria: implementa-la.- PENDIENTE: RENDERITZAT Y TODO ONCREATEVIEWHOLDER
+
+### 1.2 Layouts fragment_llibres.xml i item_llibre.xml (2 punts)-OK
 Arregla el layout del fragment_llibres. Hi falten alguns components i atributs.
 El botó flotant ha de quedar a la part inferior dreta, per sobre de la llista.
 

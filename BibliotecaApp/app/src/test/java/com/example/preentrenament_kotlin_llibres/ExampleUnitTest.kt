@@ -1,4 +1,4 @@
-package com.example.bibliotecaapp
+package com.example.preentrenament_kotlin_llibres
 
 import org.junit.Test
 
