@@ -1,0 +1,6 @@
+<resources>
+    <color name="disponible">#A5D6A7</color>
+    <color name="prestat">#EF9A9A</color>
+    <color name="reservat">#FFCC80</color>
+    <color name="prestat_fons">#80000000</color>
+</resources>

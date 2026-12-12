@@ -6,6 +6,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.preentrenament_kotlin_llibres.R
 import android.widget.RatingBar
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.color.MaterialColors
 import com.example.preentrenament_kotlin_llibres.model.Disponibilitat
 import com.example.preentrenament_kotlin_llibres.model.Llibre
 
@@ -28,6 +31,10 @@ class LlibreViewHolder(itemView: View)
         tvGenereAny.text = "${llibre.genere.nom} · ${llibre.any}"
         // se concatena valores con ${} se concatena Strings con · ${}
         rbValoracio.rating = llibre.valoracio
+        rbValoracio.contentDescription = itemView.context.getString(
+            R.string.desc_valoracio_format,
+            llibre.valoracio
+        )
         tvDisponibilitat.text = llibre.disponibilitat.nom
         //tiene q mostrar disponibilitat en un color segun su estado
         val colorDisponibilitat = when (llibre.disponibilitat) {

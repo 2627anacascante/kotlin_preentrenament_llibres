@@ -93,6 +93,10 @@ class DetallLlibreFragment : Fragment() {
         tvGenere.text = llibre.genere.nom
         tvAny.text = llibre.any.toString()
         rbValoracio.rating = llibre.valoracio
+        rbValoracio.contentDescription = getString(
+            R.string.desc_valoracio_format,
+            llibre.valoracio
+        )
         tvDisponibilitat.text = llibre.disponibilitat.nom
 
         // Només es pot reservar un llibre que estigui disponible

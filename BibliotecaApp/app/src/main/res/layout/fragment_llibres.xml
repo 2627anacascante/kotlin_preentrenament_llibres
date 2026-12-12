@@ -15,6 +15,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:hint="Cerca per títol o autor"
+        app:startIconContentDescription="@null"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -24,6 +25,7 @@
             android:id="@+id/etCerca"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:inputType="text"
             android:maxLines="1">
 
@@ -34,6 +36,7 @@
         android:id="@+id/switchDisponibles"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:text="Només disponibles"
@@ -66,15 +69,15 @@
         android:id="@+id/fabAfegir"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:layout_margin="16dp"
         android:text="Afegir"
+        android:contentDescription="@string/desc_afegir_llibre"
         app:icon="@android:drawable/ic_input_add"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-
 
 
 

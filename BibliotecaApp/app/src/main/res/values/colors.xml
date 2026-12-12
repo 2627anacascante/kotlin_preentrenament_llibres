@@ -5,4 +5,5 @@
     <color name= "disponible">#4CAF50</color>
     <color name="prestat">#F44336</color>
     <color name="reservat">#FF9800</color>
+    <color name="prestat_fons">#80A0A0A0</color>
 </resources>

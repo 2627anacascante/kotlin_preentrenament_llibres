@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">BibliotecaApp</string>
+    <string name="desc_afegir_llibre">Afegir un llibre</string>
+    <string name="desc_valoracio">Valoració del llibre</string>
+    <string name="desc_valoracio_format">Valoració: %1$.1f de 5 estrelles</string>
 </resources>
