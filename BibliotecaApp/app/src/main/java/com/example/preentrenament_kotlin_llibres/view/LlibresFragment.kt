@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.commit
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -23,8 +24,9 @@ import com.google.android.material.textfield.TextInputEditText
 import com.example.preentrenament_kotlin_llibres.model.LlibresRepository
 import com.example.preentrenament_kotlin_llibres.model.Llibre
 import com.example.preentrenament_kotlin_llibres.viewmodel.LlibresViewModel
+import com.example.preentrenament_kotlin_llibres.view.OnLlibreClickListener
 
-class LlibresFragment : Fragment() {
+class LlibresFragment : Fragment(), OnLlibreClickListener {
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var etCerca: TextInputEditText
@@ -33,7 +35,6 @@ class LlibresFragment : Fragment() {
     private lateinit var adapter: LlibresAdapter
     private var textCerca = ""
     private var nomesDisponibles = false
-
     private val viewModel : LlibresViewModel by viewModels()
 
 
@@ -65,7 +66,10 @@ class LlibresFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        adapter = LlibresAdapter()
+        val listener: OnLlibreClickListener = this
+        //obj de la misma clase OCL
+        adapter = LlibresAdapter(listener)
+        //this es el propio LlibresFragment
         recyclerView.adapter = adapter
     }//falta pasar la interfaz
 
@@ -114,6 +118,16 @@ class LlibresFragment : Fragment() {
     private fun observeViewModel(){
         viewModel.llibres.observe(viewLifecycleOwner){ it->
             adapter.setLlibres(it)
+        }
+    }
+
+    override fun onLlibreClick(llibre: Llibre) {
+        //navegacion de 1 fragmento a otro
+        parentFragmentManager.commit {
+            replace(R.id.FragmentContainer, DetallLlibreFragment.newInstance(llibre.id))
+            addToBackStack(null)//borrar la pila+ guarda historial cocherente
+            setReorderingAllowed(true)// optimiza cambios y animaciones
+
         }
     }
 

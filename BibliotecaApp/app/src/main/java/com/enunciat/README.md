@@ -76,7 +76,7 @@ Acaba les variables necessàries i la funció de renderitzar que falta al holder
 - Si el llibre està prestat, la targeta s'ha de veure semitransparent (alpha 0.5). Comprova que, en fer scroll, els altres llibres no es queden semitransparents.
 
 
-### 1.6 Adequació del codi i dels layouts (1 punt)-
+### 1.6 Adequació del codi i dels layouts (1 punt)-OK
 
 (S'avaluarà la solució en general.)
 
@@ -85,7 +85,7 @@ Acaba les variables necessàries i la funció de renderitzar que falta al holder
 - Utilitza el layout més adient en cada cas.
 - Els layouts han d'estar correctament dimensionats. Fes atenció a si falten marges, si els elements se surten del seu parent, etc.
 - Utilitza recursos en lloc de valors escrits directament al codi o als layouts: textos a `strings.xml` i colors a `colors.xml` (també els de l'apartat 1.5).
-!! Té en compte l'accessibilitat: descripcions (`contentDescription`) als elements gràfics que ho necessitin, contrast suficient entre text i fons, i mides de text i d'àrees tàctils adequades.
+- Té en compte l'accessibilitat: descripcions (`contentDescription`) als elements gràfics que ho necessitin, contrast suficient entre text i fons, i mides de text i d'àrees tàctils adequades.
 
 ## 2. Segona part
 
